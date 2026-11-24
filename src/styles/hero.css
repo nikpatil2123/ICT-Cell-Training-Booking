@@ -1,0 +1,292 @@
+.hero-section {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 5rem 0;
+  overflow: hidden;
+  transition: background-color var(--transition-normal);
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-tagline {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary); /* Parul Orange */
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tagline-dash {
+  width: 16px;
+  height: 2px;
+  background-color: var(--primary);
+  display: inline-block;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .highlight {
+  color: var(--primary);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-btn-book {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  border-radius: 9999px;
+  padding: 0.85rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px var(--primary-light);
+}
+
+.hero-btn-book:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(235, 93, 30, 0.25);
+}
+
+.hero-btn-areas {
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  padding: 0.85rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero-btn-areas:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-highlight);
+}
+
+.hero-badges {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.hero-badge:hover {
+  border-color: var(--border-highlight);
+  transform: translateY(-1px);
+}
+
+.badge-logo {
+  height: 20px;
+  width: 20px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* Hero Network Graphic */
+.hero-graphic-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: auto;
+  min-height: 400px;
+}
+
+.nodes-graphic {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.center-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+}
+
+.ict-logo-badge {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ict-logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Node lines connecting center to dots */
+.node-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 2px;
+  background-color: var(--border-highlight);
+  transform-origin: left center;
+  z-index: 1;
+  opacity: 0.7;
+}
+
+/* Distribute lines in degrees around the circle */
+.nl-1 { width: 140px; transform: rotate(30deg); }
+.nl-2 { width: 130px; transform: rotate(140deg); }
+.nl-3 { width: 150px; transform: rotate(200deg); }
+.nl-4 { width: 135px; transform: rotate(-40deg); }
+.nl-5 { width: 140px; transform: rotate(-100deg); }
+.nl-6 { width: 130px; transform: rotate(90deg); }
+
+/* Node dots positioned at the end of lines */
+.node-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* Offset coordinates matching the line lengths and angles */
+.nd-1 { top: 215px; left: 275px; animation-delay: 0.2s; }
+.nd-2 { top: 120px; left: 60px; animation-delay: 0.5s; }
+.nd-3 { top: 110px; left: 25px; animation-delay: 0.8s; }
+.nd-4 { top: 80px; left: 265px; animation-delay: 1.1s; }
+.nd-5 { top: 35px; left: 140px; animation-delay: 1.4s; }
+.nd-6 { top: 295px; left: 164px; animation-delay: 1.7s; }
+
+/* Dot colors */
+.dot-red {
+  background-color: var(--accent-coral);
+  box-shadow: 0 0 12px var(--accent-coral);
+}
+
+.dot-gold {
+  background-color: var(--accent-amber);
+  box-shadow: 0 0 12px var(--accent-amber);
+}
+
+.dot-blue {
+  background-color: var(--accent-teal);
+  box-shadow: 0 0 12px var(--accent-teal);
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-badges {
+    justify-content: center;
+  }
+  .hero-graphic-container {
+    height: auto;
+    min-height: 320px;
+  }
+  .hero-title {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .hero-section {
+    padding: 3rem 0;
+  }
+}
